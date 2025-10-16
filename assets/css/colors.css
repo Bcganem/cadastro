@@ -1,0 +1,181 @@
+/* Sistema de Cores Semânticas - Variáveis CSS */
+:root {
+  /* Cores Primárias */
+  --color-primary-50: #f0f9ff;
+  --color-primary-100: #e0f2fe;
+  --color-primary-200: #bae6fd;
+  --color-primary-300: #7dd3fc;
+  --color-primary-400: #38bdf8;
+  --color-primary-500: #0ea5e9;
+  --color-primary-600: #0284c7;
+  --color-primary-700: #0369a1;
+  --color-primary-800: #075985;
+  --color-primary-900: #0c4a6e;
+
+  /* Cores Secundárias */
+  --color-secondary-50: #f8fafc;
+  --color-secondary-100: #f1f5f9;
+  --color-secondary-200: #e2e8f0;
+  --color-secondary-300: #cbd5e1;
+  --color-secondary-400: #94a3b8;
+  --color-secondary-500: #64748b;
+  --color-secondary-600: #475569;
+  --color-secondary-700: #334155;
+  --color-secondary-800: #1e293b;
+  --color-secondary-900: #0f172a;
+
+  /* Backgrounds */
+  --color-background-50: #fafbfc;
+  --color-background-100: #f4f6f8;
+  --color-background-200: #e9ecef;
+  --color-background-300: #dee2e6;
+  --color-background-400: #ced4da;
+  --color-background-500: #adb5bd;
+  --color-background-600: #6c757d;
+  --color-background-700: #495057;
+  --color-background-800: #343a40;
+  --color-background-900: #212529;
+
+  /* Surfaces */
+  --color-surface-50: #ffffff;
+  --color-surface-100: #fbfcfd;
+  --color-surface-200: #f7f9fc;
+  --color-surface-300: #f1f4f8;
+  --color-surface-400: #e9eef4;
+  --color-surface-500: #dde4ed;
+
+  /* Texto */
+  --color-text-50: #f7fafc;
+  --color-text-100: #edf2f7;
+  --color-text-200: #e2e8f0;
+  --color-text-300: #cbd5e1;
+  --color-text-400: #a0aec0;
+  --color-text-500: #718096;
+  --color-text-600: #4a5568;
+  --color-text-700: #2d3748;
+  --color-text-800: #1a202c;
+  --color-text-900: #171923;
+
+  /* Bordas */
+  --color-border-50: #f8fafc;
+  --color-border-100: #f1f5f9;
+  --color-border-200: #e2e8f0;
+  --color-border-300: #cbd5e1;
+  --color-border-400: #94a3b8;
+  --color-border-500: #64748b;
+
+  /* Accent */
+  --color-accent-50: #eff6ff;
+  --color-accent-100: #dbeafe;
+  --color-accent-200: #bfdbfe;
+  --color-accent-300: #93c5fd;
+  --color-accent-400: #60a5fa;
+  --color-accent-500: #3b82f6;
+  --color-accent-600: #2563eb;
+  --color-accent-700: #1d4ed8;
+  --color-accent-800: #1e40af;
+  --color-accent-900: #1e3a8a;
+
+  /* Estados */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #0ea5e9;
+
+  /* Muted */
+  --color-muted-500: #6b7280;
+}
+
+/* Classes utilitárias para uso direto das variáveis */
+.bg-primary-main {
+  background-color: var(--color-primary-600);
+}
+
+.bg-surface-main {
+  background-color: var(--color-surface-50);
+}
+
+.bg-background-main {
+  background-color: var(--color-background-100);
+}
+
+.text-primary-main {
+  color: var(--color-primary-600);
+}
+
+.text-main {
+  color: var(--color-text-700);
+}
+
+.text-secondary-main {
+  color: var(--color-text-600);
+}
+
+.text-muted-main {
+  color: var(--color-muted-500);
+}
+
+.border-main {
+  border-color: var(--color-border-300);
+}
+
+/* Tema escuro (opcional) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background-100: #0f172a;
+    --color-surface-50: #1e293b;
+    --color-text-700: #f8fafc;
+    --color-text-600: #e2e8f0;
+    --color-border-300: #334155;
+  }
+}
+
+/* Classes para esquemas de cores específicos do sistema de cadastro */
+.cadastro-header {
+  background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-accent-700) 100%);
+  color: white;
+}
+
+.cadastro-card {
+  background-color: var(--color-surface-50);
+  border: 1px solid var(--color-border-200);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.cadastro-input {
+  background-color: var(--color-surface-50);
+  border: 1px solid var(--color-border-200);
+  color: var(--color-text-800);
+}
+
+.cadastro-input:focus {
+  border-color: var(--color-primary-500);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+}
+
+.cadastro-button-primary {
+  background-color: var(--color-primary-600);
+  color: white;
+  transition: all 0.2s ease-in-out;
+}
+
+.cadastro-button-primary:hover {
+  background-color: var(--color-primary-700);
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.15);
+}
+
+.cadastro-text-primary {
+  color: var(--color-primary-600);
+}
+
+.cadastro-text-secondary {
+  color: var(--color-text-600);
+}
+
+.cadastro-bg-light {
+  background-color: var(--color-background-50);
+}
+
+.cadastro-bg-section {
+  background-color: var(--color-background-100);
+}

@@ -1,0 +1,95 @@
+1º Instalar Nuxt = npm create nuxt@latest .
+2º Instalar tailwind = Ok, instalei o Nuxt4, instale agora o tailwind - use o --save ...
+
+Depois dentro da pasta app crie a pasta pages, coloque um arquivo index, nesse arquivo coloque informacoes aleatorias e depois arrume o app.vue.
+
+
+3º instale o headless ui e Heroicons
+
+4º crie o tailwind.config
+ 
+5º crie o sistema de cores do site, quero cores em tons de Azul, cinza e pretos, crie cores semanticas, primaria, secundaria, backgound e assim por diante...
+
+6º dentro da pasta app crie a pasta componentes e coloque dentro de alguns componentes que vamos utilizar...
+Crie um componente para o botao e outro para o imput, atencao, use os nomes padrao do vue pascalcase e faca imports Explicitos.
+
+Somente isso por enquanto.
+
+7º Agora crie dentro da pasta pages, uma pagina chama novocadastro e deixe a em branco por enquanto...
+
+e a pagina index tambem pode deixar em banco por enquanto.
+
+8º Atencao 
+
+1 - crie um componente header e outro footer, menu e rodape...
+> Use as cores do site, definidas no tailwind.
+
+2 - Depois crie um layout e coloque os dois componentes, um no topo e outro na base...
+
+E por fim, aplique o layout nas paginas index e novo cadastro.
+Atenção: Use as cores do site, use os nomes padrão do nuxt para componentes como pascalcase, etc...use imports explícitos.
+No nuxt4 as coisas ficam dentro do da pasta app...
+
+
+9º  Agora crie um componente login form...
+Esse componente tem duas ABAs... criar conta e login (entrar)
+
+No entrar apenas email e senha
+No criar conta, email, senha e confirmar senha
+
+Mais nada além disso...
+Para Imputs use os componentes reutilizáveis e os botões também.
+Após criar o componente login form, crie a pagina de login e coloque o componente nela.
+A pagina de login NAO deve ter o layout o site, apenas o componente no centro da pagina.
+Não crie absolutamente nenhuma acao ainda... apenas o designer.
+Coloque o olhinho no campo senha para que o usuario possa ver sua senha digitada.
+
+10º Criei um arquivi .env , coloque ono git ignore para nao ir para GitHub
+
+11º Agora preciso que vc crie um sistema de autenticação...
+
+Crie um composable, para gerenciar isso...
+
+Nesse momento crie apenas o sistema de login, depois faremos o de criar conta...
+
+Entao crie o sistema de login, estamos usando o supabase como backend e auth...
+no env tem as variáveis de ambiente 
+SUPABASE_URL  e  SUPABASE_KEY
+
+Depois coloque no form login a acao de entrar (logar).
+
+12º preciso que vc faca uma validacao antes de fazer o login...
+
+Verifique se o email e um email valido e ou se a senha esta preenchida conforme as regras...
+
+Se a validacao nao for aprovada, exiba uma mensagem informando a inconssistencia,..
+
+Em caso de senha incorreta ou falha, exiba um texto no form de erro... para o usuario saber.
+
+13º agora quero que vc crie um middleware, para proteção de rotas, então todas as rotas, exceto a de login devem estar protegidas...
+se o user estiver logado, já manda direto para a tela index assim que carregar o app..
+Caso ele não esteja logado, manda para tela de login, redireciona...
+
+14º vamos corrigir algumas pontos no header...
+
+o Botao Inicio sera sempre o pagina index.
+
+O Botao + Novo Usuário, devera retornar para tela login, como o usuario estara logado, devera aparecer um caixa de informcao perguntando se o usuario realmente deseja fazer o logout.
+
+16º Agora crie do useAuth a acao de criar conta no supabase...
+
+nome, email apenas
+
+no form login já tem a aba de criar a conta... então crie a função e implemente.
+
+17º Estamos trabalhando de forma componetizada, ou seja nao deve ter nada inline, nada nada, nada... Tudo deve estar componetizado...
+
+Crie um cmponente para ser a tabela dos dados que vem do banco de dados...
+
+Entao esse componente vai ser colocado na pagina index... Lista de funcionarios.
+
+Assim que pagina form montada, pode buscar no banco...
+
+quero que liste apenas o nome, o cargo e o email... Mas traga tudo do banco.
+
+18º
