@@ -3,8 +3,8 @@
 ## Credenciais do Supabase (Arquivo .env)
 
 ```bash
-SUPABASE_URL=https://akllkdplubgdozpxnhnw.supabase.co
-SUPABASE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFrbGxrZHBsdWJnZG96cHhuaG53Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Mjk0MDAyNjUsImV4cCI6MjA0NDk3NjI2NX0.eAQmdyBO7O7YGguBH9p4jw_JxBwHu2M
+SUPABASE_URL = https://akllkdplubgdozpxnhnw.supabase.co
+SUPABASE_KEY = sb_publishable_eAQmdyBO7O7YGguBH9p4jw_JxBwHu2M
 ```
 
 ## Script de Criação da Tabela
