@@ -1,0 +1,97 @@
+# Configuração do Banco de Dados - Sistema de Cadastro de Funcionários
+
+## Credenciais do Supabase (Arquivo .env)
+
+```bash
+SUPABASE_URL=https://akllkdplubgdozpxnhnw.supabase.co
+SUPABASE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFrbGxrZHBsdWJnZG96cHhuaG53Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Mjk0MDAyNjUsImV4cCI6MjA0NDk3NjI2NX0.eAQmdyBO7O7YGguBH9p4jw_JxBwHu2M
+```
+
+## Script de Criação da Tabela
+
+```sql
+-- Tabela: funcionarios
+-- Descrição: Armazena informações dos funcionários do sistema
+
+CREATE TABLE public.funcionarios (
+  id SERIAL NOT NULL,
+  nome TEXT NOT NULL,
+  cargo TEXT NULL,
+  endereco TEXT NULL,
+  email TEXT NULL,
+  salario NUMERIC(10, 2) NULL,
+  
+  CONSTRAINT funcionarios_pkey PRIMARY KEY (id),
+  CONSTRAINT funcionarios_email_key UNIQUE (email)
+) TABLESPACE pg_default;
+
+-- Comentários da tabela
+COMMENT ON TABLE public.funcionarios IS 'Tabela de funcionários do sistema de cadastro';
+COMMENT ON COLUMN public.funcionarios.id IS 'Identificador único do funcionário';
+COMMENT ON COLUMN public.funcionarios.nome IS 'Nome completo do funcionário (obrigatório)';
+COMMENT ON COLUMN public.funcionarios.cargo IS 'Cargo/função do funcionário';
+COMMENT ON COLUMN public.funcionarios.endereco IS 'Endereço residencial do funcionário';
+COMMENT ON COLUMN public.funcionarios.email IS 'Email do funcionário (único)';
+COMMENT ON COLUMN public.funcionarios.salario IS 'Salário do funcionário (formato: 9999999.99)';
+```
+
+## Dados de Exemplo
+
+```sql
+-- Inserir funcionários de exemplo
+INSERT INTO public.funcionarios (nome, cargo, endereco, email, salario) VALUES
+('Mariana Alves Costa', 'Analista de RH', 'Rua das Flores, 123 - Janaúba/MG', 'mariana.costa@email.com', 3850.75),
+('Rafael Pereira Souza', 'Desenvolvedor Full Stack', 'Av. Governador Valadares, 456 - Montes Claros/MG', 'rafael.souza@email.com', 7200.00),
+('Luciana Gomes Andrade', 'Gerente Financeira', 'Rua Belo Horizonte, 89 - Nova Porteirinha/MG', 'luciana.andrade@email.com', 9150.50);
+```
+
+## Estrutura da Tabela
+
+| Campo     | Tipo          | Nulo | Chave | Padrão    | Extra        |
+|-----------|---------------|------|-------|-----------|--------------|
+| id        | SERIAL        | NÃO  | PRI   | nextval() | auto_increment |
+| nome      | TEXT          | NÃO  |       |           |              |
+| cargo     | TEXT          | SIM  |       | NULL      |              |
+| endereco  | TEXT          | SIM  |       | NULL      |              |
+| email     | TEXT          | SIM  | UNI   | NULL      |              |
+| salario   | NUMERIC(10,2) | SIM  |       | NULL      |              |
+
+## Índices
+
+- **PRIMARY KEY**: `funcionarios_pkey` na coluna `id`
+- **UNIQUE KEY**: `funcionarios_email_key` na coluna `email`
+
+## Política de Segurança (RLS)
+
+```sql
+-- Habilitar Row Level Security (se necessário)
+ALTER TABLE public.funcionarios ENABLE ROW LEVEL SECURITY;
+
+-- Política para permitir todas as operações (ajustar conforme necessário)
+CREATE POLICY "Permitir todas as operações" ON public.funcionarios
+    FOR ALL USING (true);
+```
+
+## Notas Importantes
+
+1. **Campo ID**: Gerado automaticamente (SERIAL)
+2. **Email Único**: Não permite emails duplicados
+3. **Campos Opcionais**: cargo, endereco, email, salario podem ser NULL
+4. **Formato Salário**: Até 8 dígitos inteiros + 2 decimais (ex: 99999999.99)
+5. **Encoding**: UTF-8 para suporte a acentos e caracteres especiais
+
+## Comandos Úteis
+
+```sql
+-- Verificar estrutura da tabela
+\d+ funcionarios;
+
+-- Contar registros
+SELECT COUNT(*) FROM funcionarios;
+
+-- Listar todos os funcionários
+SELECT * FROM funcionarios ORDER BY nome;
+
+-- Backup da tabela
+pg_dump -t funcionarios > funcionarios_backup.sql;
+```

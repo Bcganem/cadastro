@@ -92,4 +92,73 @@ Assim que pagina form montada, pode buscar no banco...
 
 quero que liste apenas o nome, o cargo e o email... Mas traga tudo do banco.
 
-18º
+18º crie um componente formfuncionario (use o padrao de nomeclatura do vue) ...
+
+Dentro desse componente a primeira coisa que vc vai fazer e criar uma  prop chamada isnovo (bool)
+
+pq ele sera usado tanto para novos registros isnovo = true, quanto para editar... isnovo = false
+
+o padrao deve ser true, ok?
+
+Dento desse componente coloque os imputs para ser preenchido conforme os tipos definido em  #file:funcionario.ts 
+
+nome, cargo, endereco, email e salario (id e created at nao precisa).
+
+use os componentes reutilizaveis BaseInput ...
+
+Depois disso coloque esses componentes na pagina #file:novocadastro.vue 
+
+Se isnovo = true coloque o botao de salvar, se isnovo = false coloque o botao de editar...
+
+Na pagina novo cadastro sempre isnovo = true...
+
+So isso por enquento
+
+19º Instale o tost
+
+20º agora no formfuncionarios...
+
+se isnovo = true e ao clicar no botal salvar...  Salvar os registros no supabase...
+
+veja o usefuncionario se tem algo ja criado...
+
+apos criado no supabase, quero que apareca o tost de sucesso, ou erro se for o caso...
+
+em caso de sucesso, quero que resete o form para entrada de novos dados.
+
+21ºExcelente...
+
+Agora ainda na pagina index, na coluna acoes, ao clicar na funcao de editarfuncionario, deverá abrir a pagina de edicao de Novo Funcionario com todos os dados do funcionario selecionado para edicao.
+
+Quando fizaer qualquer alteracao e clicar no botao salvar devera aparecer uma uma mensagem confirmando que os dados serao atualizados e perguntando se confirma essa atualizacao.
+
+22º Agora ainda na pagina index, na coluna acoes, sobstitua a funcao de visualizarfuncionario por uma nova função chamada deletarfuncionario. Altere também o ícone do olho por uma lata de lixo. 
+
+Ao clicar no ícone deletarfuncionario devera aparecer uma uma mensagem confirmando que os dados serao apagados definitivamente, e esta acao e irreversível. e perguntando se confirma essa atualizacao.
+
+23º crie um arquivo .bd com as seguintes informações:
+
+Cadastre no env suas credenciais do supabase
+SUPABASE_URL
+SUPABASE_KEY
+
+Depois forneca a info para criar a tabela
+create table public.funcionarios (
+  id serial not null,
+  nome text not null,
+  cargo text null,
+  endereco text null,
+  email text null,
+  salario numeric(10, 2) null,
+  constraint funcionarios_pkey primary key (id),
+  constraint funcionarios_email_key unique (email)
+) TABLESPACE pg_default;
+
+Depois um exemplo de cadastro
+('Mariana Alves Costa', 'Analista de RH', 'Rua das Flores, 123 - Janaúba/MG', 'mariana.costa@email.com', 3850.75),
+('Rafael Pereira Souza', 'Desenvolvedor Full Stack', 'Av. Governador Valadares, 456 - Montes Claros/MG', 'rafael.souza@email.com', 7200.00),
+('Luciana Gomes Andrade', 'Gerente Financeira', 'Rua Belo Horizonte, 89 - Nova Porteirinha/MG', 'luciana.andrade@email.com', 9150.50);
+
+Depois de criar esse md faca build e commit.
+
+

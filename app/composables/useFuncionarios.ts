@@ -66,6 +66,118 @@ export const useFuncionarios = () => {
     }
   }
 
+  // Função para criar um novo funcionário
+  const criarFuncionario = async (data: CreateFuncionarioData) => {
+    try {
+      loading.value = true
+      error.value = null
+      
+      const { data: novoFuncionario, error: supabaseError } = await $supabase
+        .from('funcionarios')
+        .insert(data)
+        .select()
+        .single()
+      
+      if (supabaseError) {
+        throw supabaseError
+      }
+      
+      // Adicionar o novo funcionário à lista local (se existir)
+      if (funcionarios.value.length > 0) {
+        funcionarios.value.push(novoFuncionario)
+        funcionarios.value.sort((a, b) => a.nome.localeCompare(b.nome))
+      }
+      
+      return novoFuncionario
+      
+    } catch (err: any) {
+      error.value = err.message || 'Erro ao criar funcionário'
+      console.error('Erro ao criar funcionário:', err)
+      throw err
+    } finally {
+      loading.value = false
+    }
+  }
+
+  // Função para atualizar um funcionário
+  const atualizarFuncionario = async (data: UpdateFuncionarioData) => {
+    try {
+      loading.value = true
+      error.value = null
+      
+      const { id, ...updateData } = data
+      
+      // Filtrar campos undefined
+      const cleanUpdateData = Object.fromEntries(
+        Object.entries(updateData).filter(([_, value]) => value !== undefined)
+      )
+      
+      const { data: funcionarioAtualizado, error: supabaseError } = await $supabase
+        .from('funcionarios')
+        .update(cleanUpdateData)
+        .eq('id', id)
+        .select()
+        .single()
+        
+      if (supabaseError) {
+        throw supabaseError
+      }
+      
+      // Atualizar na lista local (se existir)
+      const index = funcionarios.value.findIndex(f => f.id === id)
+      if (index !== -1) {
+        funcionarios.value[index] = funcionarioAtualizado
+        funcionarios.value.sort((a, b) => a.nome.localeCompare(b.nome))
+      }
+      
+      // Atualizar funcionário individual
+      if (funcionario.value?.id === id) {
+        funcionario.value = funcionarioAtualizado
+      }
+      
+      return funcionarioAtualizado
+      
+    } catch (err: any) {
+      error.value = err.message || 'Erro ao atualizar funcionário'
+      console.error('Erro ao atualizar funcionário:', err)
+      throw err
+    } finally {
+      loading.value = false
+    }
+  }
+
+  // Função para excluir um funcionário
+  const excluirFuncionario = async (id: number) => {
+    try {
+      loading.value = true
+      error.value = null
+      
+      const { error: supabaseError } = await $supabase
+        .from('funcionarios')
+        .delete()
+        .eq('id', id)
+      
+      if (supabaseError) {
+        throw supabaseError
+      }
+      
+      // Remover da lista local
+      funcionarios.value = funcionarios.value.filter(f => f.id !== id)
+      
+      // Limpar funcionário individual se for o mesmo
+      if (funcionario.value?.id === id) {
+        funcionario.value = null
+      }
+      
+    } catch (err: any) {
+      error.value = err.message || 'Erro ao excluir funcionário'
+      console.error('Erro ao excluir funcionário:', err)
+      throw err
+    } finally {
+      loading.value = false
+    }
+  }
+
   // Limpar estados
   const limparEstados = () => {
     funcionarios.value = []
@@ -84,6 +196,9 @@ export const useFuncionarios = () => {
     // Métodos
     buscarFuncionarios,
     buscarFuncionarioPorId,
+    criarFuncionario,
+    atualizarFuncionario,
+    excluirFuncionario,
     limparEstados
   }
 }

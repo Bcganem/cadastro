@@ -38,7 +38,7 @@
 
       <!-- Tabela de Funcionários -->
       <FuncionariosTable 
-        @visualizar="visualizarFuncionario"
+        @deletar="deletarFuncionario"
         @editar="editarFuncionario"
       />
     </div>
@@ -66,6 +66,9 @@ import type { Funcionario } from '~/types/funcionario'
 // Verificar autenticação
 const { user, isAuthenticated, loading, initialize } = useAuth()
 
+// Composable para gerenciar funcionários
+const { excluirFuncionario } = useFuncionarios()
+
 // Inicializar autenticação quando a página carregar
 onMounted(async () => {
   await initialize()
@@ -84,18 +87,26 @@ useHead({
 
 // Métodos para ações da tabela
 const adicionarFuncionario = () => {
-  // TODO: Implementar navegação para formulário de criação
-  console.log('Adicionar novo funcionário')
+  navigateTo('/novocadastro')
 }
 
-const visualizarFuncionario = (funcionario: Funcionario) => {
-  // TODO: Implementar modal ou página de visualização
-  console.log('Visualizar funcionário:', funcionario)
+const deletarFuncionario = async (funcionario: Funcionario) => {
+  const confirmacao = confirm(
+    `Tem certeza que deseja deletar o funcionário "${funcionario.nome}"?\n\nEsta ação é irreversível e os dados serão apagados definitivamente.\n\nConfirma essa operação?`
+  )
+  
+  if (confirmacao) {
+    try {
+      await excluirFuncionario(funcionario.id)
+      // A lista será atualizada automaticamente pelo composable
+    } catch (error: any) {
+      alert('Erro ao deletar funcionário: ' + (error.message || 'Erro desconhecido'))
+    }
+  }
 }
 
 const editarFuncionario = (funcionario: Funcionario) => {
-  // TODO: Implementar navegação para formulário de edição
-  console.log('Editar funcionário:', funcionario)
+  navigateTo(`/novocadastro?edit=${funcionario.id}`)
 }
 
 // Redirecionar para login se não estiver autenticado (fallback adicional)
